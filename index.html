@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="site-header">
+  <a class="brand" href="#"><span class="brand-mark">ق</span><span>قيسها<small>حلول الشحن واللوجستيات</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="#services">خدماتنا</a><a href="#tracking">تتبع شحنتك</a><a href="#request">اطلب خدمة</a>
+    {% if current_user.is_authenticated %}<a href="#admin">لوحة الإدارة</a>{% if current_user.role == "manager" %}<a href="{{ url_for('manage_users_page') }}">إدارة المستخدمين</a>{% endif %}
+    <form action="{{ url_for('admin_logout') }}" method="post" class="inline-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-login" type="submit">تسجيل الخروج</button>
+    </form>
+    {% else %}<a class="nav-login" href="{{ url_for('admin_login') }}">دخول الإدارة</a>{% endif %}
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content reveal">
+    <span class="eyebrow"><span class="pulse"></span> حلول لوجستية مصممة لقطاع الملابس</span>
+    <h1>من المصنع إلى باب عميلك،<br><em>بكل ثقة.</em></h1>
+    <p>شحن وتخزين وتوزيع الملابس بخدمات مرنة، وتجربة استلام تمنح عميلك ثقة أكبر في كل طلب.</p>
+    <div class="hero-actions"><a href="#request" class="btn btn-primary">ابدأ طلبك <span>←</span></a><a href="#tracking" class="btn btn-ghost">تتبع شحنتك</a></div>
+    <div class="hero-proof"><div class="proof-avatars"><b>ق</b><b>ش</b><b>✓</b></div><span>رحلة شحن أوضح وتجربة أفضل لعملائك</span></div>
+  </div>
+  <div class="hero-art reveal">
+    <div class="art-card main-art"><div class="art-top"><span>رحلة شحنتك</span><span class="live-dot">● مباشر</span></div>
+      <div class="route-line"><span class="route-point"></span><span class="route-dash"></span><span class="route-point end"></span></div>
+      <div class="route-labels"><span>المصنع<br><b>تم الاستلام</b></span><span>العميل<br><b>وجهتنا</b></span></div>
+      <div class="package-illustration">▧</div><div class="art-bottom"><span>تجربة توصيل موثوقة</span><strong>قيسها</strong></div>
+    </div>
+    <div class="floating-note"><span class="note-icon">✓</span><span><b>كل خطوة محسوبة</b><small>متابعة واضحة للشحنة</small></span></div>
+  </div>
+</section>
+
+<section class="trust-strip"><div><b>01</b><span>شحن متخصص للملابس</span></div><div><b>02</b><span>تخزين وتنظيم الطلبات</span></div><div><b>03</b><span>توزيع ومتابعة</span></div><div><b>04</b><span>تجربة استلام أفضل</span></div></section>
+
+<section class="section" id="services">
+  <div class="section-heading reveal"><span class="eyebrow">ماذا نقدم؟</span><h2>كل احتياجات شحنتك، <em>في مكان واحد</em></h2><p>خدمات عملية تساعد نشاطك التجاري على الوصول لعملائه بكفاءة.</p></div>
+  <div class="service-grid">
+    <article class="service-card reveal"><div class="service-icon">↗</div><span class="card-number">01</span><h3>الشحن والتوصيل</h3><p>استلام الشحنات وتجهيزها وتوصيلها إلى عملائك مع إمكانية متابعة الحالة.</p></article>
+    <article class="service-card reveal"><div class="service-icon">▤</div><span class="card-number">02</span><h3>التخزين</h3><p>تنظيم المنتجات وتجهيز الطلبات بما يدعم احتياجات متجرك أو مصنعك.</p></article>
+    <article class="service-card reveal"><div class="service-icon">⌖</div><span class="card-number">03</span><h3>التوزيع</h3><p>حلول توزيع مرنة تساعدك على إدارة حركة الطلبات والوصول إلى المحافظات.</p></article>
+  </div>
+</section>
+
+<section class="tracking-section" id="tracking">
+  <div class="tracking-copy reveal"><span class="eyebrow">متابعة في أي وقت</span><h2>أين وصلت <em>شحنتك؟</em></h2><p>اكتب رقم التتبع لمعرفة آخر تحديث وحركة الشحنة خطوة بخطوة.</p></div>
+  <div class="tracking-box reveal"><form id="trackForm" class="track-form"><label for="trackInput">رقم التتبع</label><div class="input-action"><input id="trackInput" maxlength="40" placeholder="مثال: QSH-10245" required><button class="btn btn-primary" type="submit">تتبع الشحنة</button></div></form><div id="trackResult" class="track-result" aria-live="polite"></div></div>
+</section>
+
+<section class="section request-section" id="request">
+  <div class="section-heading reveal"><span class="eyebrow">ابدأ التعاون</span><h2>خلّي شحنتك <em>علينا</em></h2><p>املأ البيانات وسيتواصل معك فريقنا لمناقشة احتياجاتك.</p></div>
+  <form id="shippingForm" class="request-form reveal">
+    <div class="form-grid">
+      <div class="field"><label for="name">الاسم / اسم الشركة</label><input id="name" maxlength="120" required placeholder="اسمك أو اسم شركتك"></div>
+      <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" type="tel" maxlength="20" required placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="service_type">الخدمة المطلوبة</label><select id="service_type" required><option value="">اختر الخدمة</option><option>شحن وتوصيل</option><option>تخزين</option><option>توزيع</option><option>شحن وتخزين وتوزيع</option></select></div>
+      <div class="field"><label for="governorate">المحافظة</label><select id="governorate" required><option value="">اختر المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الدقهلية</option><option>القليوبية</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>كفر الشيخ</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option></select></div>
+      <div class="field full"><label for="notes">تفاصيل إضافية <small>اختياري</small></label><textarea id="notes" rows="4" maxlength="1000" placeholder="نوع المنتجات، عدد الشحنات، أو أي تفاصيل تساعدنا..."></textarea></div>
+    </div>
+    <div class="form-footer"><span>بإرسال الطلب، أنت توافق على التواصل معك بخصوص الخدمة.</span><button class="btn btn-primary" type="submit">إرسال طلب الشحن <span>←</span></button></div>
+    <div id="formResult" class="form-result" aria-live="polite"></div>
+  </form>
+</section>
+
+{% if current_user.is_authenticated %}
+<section class="section admin-section" id="admin">
+  <div class="section-heading"><span class="eyebrow">إدارة النظام</span><h2>لوحة <em>التحكم</em></h2><p>هذه المنطقة تظهر للمستخدم الإداري المسجل دخوله فقط.</p></div>
+  <div class="stats-grid" id="statsGrid"><div class="stat-card"><small>إجمالي الشحنات</small><strong id="statShipments">—</strong></div><div class="stat-card"><small>طلبات العملاء</small><strong id="statRequests">—</strong></div><div class="stat-card"><small>تم التسليم</small><strong id="statDelivered">—</strong></div><div class="stat-card"><small>جارِ التوصيل</small><strong id="statTransit">—</strong></div></div>
+  <div class="admin-panel feature-toolbar">
+    <div><h3>الإشعارات</h3><p>آخر التحديثات على الشحنات</p><div id="notificationsList" class="notifications-list">جارِ تحميل الإشعارات...</div></div>
+    <div class="export-actions"><h3>تصدير التقارير</h3><a class="btn btn-primary" href="{{ url_for('export_shipments_excel') }}">تصدير Excel</a><a class="btn btn-ghost" href="{{ url_for('export_shipments_pdf') }}">تصدير PDF</a></div>
+  </div>
+  {% if current_user.role == "manager" %}<div class="admin-panel">
+    <h3>إضافة / تعديل شحنة</h3>
+    <form id="shipmentForm" class="form-grid">
+      <input type="hidden" id="shipmentId">
+      <div class="field"><label for="trackingNumber">رقم الشحنة</label><input id="trackingNumber" maxlength="40" required></div>
+      <div class="field"><label for="customerName">اسم العميل</label><input id="customerName" maxlength="120" required></div>
+      <div class="field"><label for="shipmentStatus">الحالة</label><select id="shipmentStatus" required><option>تم استلام الطلب</option><option>قيد التجهيز</option><option>خرجت للتوصيل</option><option>جارِ التوصيل</option><option>تم التسليم</option><option>تعذر التسليم</option></select></div>
+      <div class="field"><label for="shipmentNote">ملاحظة التحديث</label><input id="shipmentNote" maxlength="250" placeholder="اختياري"></div>
+      <div class="field full form-actions"><button class="btn btn-primary" type="submit" id="shipmentSubmit">إضافة الشحنة</button><button class="btn btn-ghost" type="button" id="cancelEdit" hidden>إلغاء</button></div>
+    </form>
+    <div id="adminMessage" class="form-result"></div>
+    <div class="table-wrap"><table><thead><tr><th>رقم التتبع</th><th>العميل</th><th>الحالة</th><th>آخر تحديث</th><th>إجراءات</th></tr></thead><tbody id="shipmentsBody"><tr><td colspan="5">جارِ تحميل البيانات...</td></tr></tbody></table></div>
+  </div>{% else %}<div class="admin-panel"><h3>تحديث حالة الشحنة</h3><p>اختاري تعديلًا من جدول الشحنات لتحديث الحالة والملاحظة فقط.</p><form id="shipmentForm" class="form-grid"><input type="hidden" id="shipmentId"><div class="field"><label for="trackingNumber">رقم الشحنة</label><input id="trackingNumber" disabled></div><div class="field"><label for="customerName">اسم العميل</label><input id="customerName" disabled></div><div class="field"><label for="shipmentStatus">الحالة الجديدة</label><select id="shipmentStatus" required><option>تم استلام الطلب</option><option>قيد التجهيز</option><option>خرجت للتوصيل</option><option>جارِ التوصيل</option><option>تم التسليم</option><option>تعذر التسليم</option></select></div><div class="field"><label for="shipmentNote">ملاحظة التحديث</label><input id="shipmentNote" maxlength="250"></div><div class="field full"><button class="btn btn-primary" type="submit" id="shipmentSubmit">حفظ تحديث الحالة</button><button class="btn btn-ghost" type="button" id="cancelEdit" hidden>إلغاء</button></div></form><div id="adminMessage" class="form-result"></div><div class="table-wrap"><table><thead><tr><th>رقم التتبع</th><th>العميل</th><th>الحالة</th><th>آخر تحديث</th><th>إجراءات</th></tr></thead><tbody id="shipmentsBody"><tr><td colspan="5">جارِ تحميل البيانات...</td></tr></tbody></table></div></div>{% endif %}
+  <div class="admin-panel report-panel">
+    <div class="panel-heading"><div><span class="eyebrow">مؤشرات الأداء</span><h3>تقرير النشاط اليومي</h3></div><span class="report-period">آخر 7 أيام</span></div>
+    <div class="report-summary"><span>إجمالي الشحنات خلال الفترة <b id="reportShipments">—</b></span><span>طلبات العملاء خلال الفترة <b id="reportRequests">—</b></span></div>
+    <div id="dailyChart" class="daily-chart" aria-label="رسم بياني للشحنات والطلبات خلال آخر سبعة أيام"></div>
+    <div class="chart-legend"><span><i class="legend-shipment"></i> الشحنات</span><span><i class="legend-request"></i> طلبات العملاء</span></div>
+  </div>
+  <div class="admin-panel"><h3>طلبات العملاء</h3><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الخدمة</th><th>المحافظة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="requestsBody"><tr><td colspan="6">جارِ تحميل البيانات...</td></tr></tbody></table></div></div>
+</section>
+{% endif %}
+</main>
+
+<footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">ق</span><span>قيسها<small>حلول الشحن واللوجستيات</small></span></a><p>حلول لوجستية تدعم رحلة منتجاتك من البداية إلى العميل.</p><span class="copyright">© {{ 2026 }} قيسها. جميع الحقوق محفوظة.</span></footer>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}دخول الإدارة | قيسها{% endblock %}
+{% block content %}
+<main class="login-page">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">ق</span><span>قيسها<small>لوحة الإدارة</small></span></a>
+  <form method="post" class="login-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="eyebrow">منطقة محمية</span><h1>مرحبًا بعودتك</h1><p>سجّل الدخول للوصول إلى أدوات إدارة الشحنات.</p>
+    <div class="field"><label for="username">اسم المستخدم</label><input id="username" name="username" autocomplete="username" required maxlength="80"></div>
+    <div class="field"><label for="password">كلمة المرور</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary btn-wide" type="submit">تسجيل الدخول</button>
+    <a class="back-link" href="{{ url_for('index') }}">العودة إلى الموقع</a>
+  </form>
+</main>
+{% endblock %}
